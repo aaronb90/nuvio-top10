@@ -21,6 +21,7 @@ jobs:
       - run: curl -fsSLo Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf
       - run: python build.py
         env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
           BASE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with: {path: public}
